@@ -1,0 +1,2 @@
+pyimg4==0.8.9
+pycryptodome==4.8.1

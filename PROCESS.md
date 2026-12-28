@@ -327,3 +327,12 @@ Still to do: remove the test program (`device/15-install-netprobe.sh --remove`) 
 - Check: every denial that the tenth boot logged for a program with a built-in profile is explained by this. After the fix each of them reads `allow` or iOS 7's own rule.
 - Not covered: `sandboxd` itself and `iaptransportd`, whose profiles are not in this table.
 - Built and signed (`build/sandbox/sandboxd`), installed on 28 December at 13:54 and running since the twelfth boot without reported problems. Its effect was not checked separately. Installer: `device/16-install-sandboxd.sh` (`--remove` restores Apple's file).
+
+## Installer for other people
+- `installer/1-build.sh` repeats every build step that was done by hand here; `installer/2-install.sh` erases a phone and installs the result in one go. Guide: `INSTALL.md`.
+- **Correction:** the start files are not signed for one phone, as the README said at first. They use the general iPhone 6 ticket (`IM4M8`) that comes with bobikA8.
+- **Build check:** run from a copy that held only the published files, with Apple's Python 3.9. Start files, kernel, system cache, `sandboxd`, Wi-Fi loader and camera plug-in are byte-identical to the ones on the phone. The ramdisk holds the same 456 files; only the image's time stamps differ.
+- **System image check:** compared with the image first installed here, entry by entry (69,811 files and folders). The only differences are the later fixes: 12 re-signed programs, cache, `sandboxd`, Wi-Fi loader, camera plug-in with its data, and the parked key bag service. The data image is identical.
+- Left out on purpose: the debug log setting in `asl.conf` and the test programs `ios7sampler` and `netprobe`.
+- **Install check:** only against a simulated phone, 15 situations (wrong model, no activation record, wrong storage layout, cable pulled, damaged copy and so on). Nothing is erased before all checks passed. **Not yet run on a real phone.** One ramdisk session does both partitions; here it took two, because an earlier failed backup had blocked the data partition.
+- iOS 7 cannot check Activation Lock on this phone. The installer therefore requires the phone's own activation record from bobikA8's backup.

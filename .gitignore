@@ -1,4 +1,4 @@
-# Apple's firmware and everything built from it, device logs, and the ready-made start folder (contains Apple files signed for one phone)
+# Apple's firmware and everything built from it, device logs, and the ready-made start folder (contains Apple files)
 /firmware/
 /build/
 /logs/
@@ -10,3 +10,5 @@ __pycache__/
 *.ipsw
 *.shsh*
 .DS_Store
+# generated from iOS 8.4.1 by tools/camera/build.sh
+/tools/camera/h6_tables.h

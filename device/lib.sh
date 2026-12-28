@@ -1,5 +1,5 @@
 # Shared helpers. Reads bobikA8's tools, never writes into its folder.
-W="$(cd "$(dirname "$0")/.." && pwd)"; BK="${BOBIKA8:-$HOME/Desktop/bobikA8}"; T="$BK/bin/macOS-arm64"; L="$W/logs/device"
+W="$(cd "$(dirname "$0")/.." && pwd)"; BK="${BOBIKA8:-$HOME/Desktop/bobikA8}"; T="$BK/bin/macOS-$(uname -m)"; L="$W/logs/device"; mkdir -p "$L"
 say(){ printf '%s %s\n' "$(date +%H:%M:%S)" "$*" | tee -a "$L/run.log"; }
 die(){ say "STOP: $*"; exit 1; }
 q(){ "$T/irecovery" -q 2>/dev/null | awk -F': ' -v k="$1" '$1==k{print $2}'; }

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Turn the extracted iOS 7.1.2 (iPhone5,1) tree into an iPhone 6 system for the 8.4.1 kernel; emit root.tar + data.tar.
-usage: build_rootfs_n61.py ROOT OWNERS.json CACHE IOS8_MOUNT OUTDIR"""
+usage: build_rootfs_n61.py ROOT OWNERS.json CACHE IOS8_MOUNT OUTDIR [OVERLAY]   (OVERLAY: folder tree of changed programs that replaces or adds files)"""
 import json,os,plistlib,shutil,stat,sys,tarfile,time
 R,OWN,CACHE,I8,OUT=sys.argv[1:6]; own=json.load(open(OWN)); extra={}; log=[]
 def note(s): log.append(s); print(" -",s)
@@ -31,6 +31,13 @@ for n in("com.apple.CommCenter","com.apple.CommCenterClassic","com.apple.mobile.
     if os.path.exists(a): os.rename(a,f"{R}/System/Library/Disabled7/{n}.plist")
     own[f"System/Library/Disabled7/{n}.plist"]=own.get(f"System/Library/LaunchDaemons/{n}.plist",[0,0,0o644,0])
 note("parked: cellular, software update, obliteration, key bag daemons")
+if len(sys.argv)>6:
+    V=sys.argv[6]; n=0
+    for b,ds,fs in os.walk(V):
+        for f in fs:
+            q=os.path.join(b,f); rel=os.path.relpath(q,V); m=stat.S_IMODE(os.stat(q).st_mode); put(q,rel,m); n+=1
+            if rel in own: own[rel][2]=m
+    note(f"changed programs: {n}")
 def owner(rel):
     if rel in own: return own[rel][0],own[rel][1],own[rel][2]&0o7777
     q=rel
