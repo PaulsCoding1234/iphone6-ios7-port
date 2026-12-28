@@ -1,0 +1,12 @@
+# Apple's firmware and everything built from it, device logs, and the ready-made start folder (contains Apple files signed for one phone)
+/firmware/
+/build/
+/logs/
+/Start iPhone 6/
+__pycache__/
+*.pyc
+*.img4
+*.im4p
+*.ipsw
+*.shsh*
+.DS_Store
