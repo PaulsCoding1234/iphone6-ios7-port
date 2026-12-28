@@ -38,6 +38,6 @@ Runs iOS 7.1.2 on an iPhone 6 (iPhone7,2 / n61ap, A8), a phone that shipped with
 ## Credits and licence
 - [Skeuse](https://github.com/KiwiOnGit/Skeuse) by KiwiOnGit: the approach, several cache patch sites, the programs that unpack iOS 7 (fetched by the build script), and the camera plug-in that `tools/camera/h6isp_mediacapture.c` is based on.
 - [refract](https://github.com/CelestialSayuki/refract) by CelestialSayuki: reference for the A8 start route.
-- bobikA8: the iOS 8.4.1 kernel, loaders and tools this builds on.
+- [bobikA8](https://discord.com/invite/Ex3RWhcpVQ) by Dethrider (Discord server): the iOS 8.4.1 kernel, loaders and tools this builds on.
 
 Licensed under the GNU General Public License, version 2 or later; see [LICENSE](LICENSE). Not affiliated with Apple.

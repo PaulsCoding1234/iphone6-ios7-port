@@ -16,10 +16,18 @@
 | Computer | A Mac with 12 GB of free space. Tested only on Apple Silicon |
 | Cable | Direct USB connection, no hub |
 | [Homebrew](https://brew.sh) | for one small tool, `ldid` |
-| bobikA8 | the tool that puts iOS 8.4.1 on the phone first. It is a separate project and not included here |
+| bobikA8 | the tool that puts iOS 8.4.1 on the phone first. It is a separate project by Dethrider and not included here. Download it from the [BobikA8 Discord server](https://discord.com/invite/Ex3RWhcpVQ) (needs a Discord account) |
 
 ## Step 1: iOS 8.4.1 with bobikA8
-Follow bobikA8's own readme. In short:
+Get the archive for your Mac from the Discord server linked above: `macOS-arm64` for Apple Silicon, `macOS-x86_64` for Intel. Only use the download from that server.
+
+This port was made with the Apple Silicon version whose program file has this checksum. Another version may work too; the build script in step 2 tells you if its files differ.
+```sh
+shasum -a 256 ~/Desktop/bobikA8/bobikA8
+# 4f5e694c4f75458e365716408a14b4b3623041be446d7288c6a6a929e80f4ce5
+```
+
+Then follow bobikA8's own readme. In short:
 1. Restore the phone to iOS 12.5.8 with Finder and set it up normally, so that it is activated.
 2. Run bobikA8's `dump`. It saves the phone's activation record.
 3. Run bobikA8's `downgrade` and answer **Y** to the jailbreak question. iOS 7 needs that version of the kernel.
@@ -56,5 +64,6 @@ Step 2 made a folder called `Start iPhone 6`. Double-click `Start iPhone 6.comma
 |---|---|
 | macOS blocks `gaster` or another bobikA8 tool | Allow it in System Settings > Privacy & Security |
 | "no phone in DFU mode was found" | Repeat the button steps; use another cable or port |
+| The Discord invite no longer works | Open an issue, so that the link can be updated |
 | "files differ from the ones that work" | You probably have another bobikA8 version. Open an issue |
 | The screen stays black for more than 3 minutes after the start | Put the phone in DFU mode and start it again |
